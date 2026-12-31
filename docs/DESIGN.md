@@ -1,0 +1,3 @@
+# Design - Nota Virada Vigia
+
+Identidade propria: ficha de carteira em papel carbono, carimbo azul de conferencia. Paleta #eef1f6, #1d4e89, #c7512c; tipografia 'Courier New', Courier, monospace nos titulos e Verdana, Geneva, sans-serif no texto; layout lateral, raio 0.3rem. Nunca paleta da consultoria, nunca molde generico: a assinatura visual nasce do objeto do dominio (Lista de clientes com carimbo de pronto e pendente antes da virada do ano). Estados completos: vazio, erro, carregando, sucesso e salvo. Alvos de toque de pelo menos 44 px, foco visivel, contraste conferido no gate visual, responsivo de 320 a 1920 px.

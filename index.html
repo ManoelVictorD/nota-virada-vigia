@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nota Virada Vigia - carteira do contador pronta para a NFS-e de janeiro</title>
+<meta name="description" content="Automacao local que le a carteira de clientes do Simples, classifica cada um por regime e tipo de nota, aponta o que falta configurar para a NFS-e informar IBS e CBS em 01/01/2027 e gera a mensagem pronta por cliente, sem acessar conta de ninguem.">
+<meta name="theme-color" content="#eef1f6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="Nota Virada Vigia">
+<meta property="og:description" content="Automacao local que le a carteira de clientes do Simples, classifica cada um por regime e tipo de nota, aponta o que falta configurar para a NFS-e informar IBS e CBS em 01/01/2027 e gera a mensagem pronta por cliente, sem acessar conta de ninguem.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Nota Virada Vigia", "url": "https://manoelvictord.github.io/nota-virada-vigia/", "description": "Automacao local que le a carteira de clientes do Simples, classifica cada um por regime e tipo de nota, aponta o que falta configurar para a NFS-e informar IBS e CBS em 01/01/2027 e gera a mensagem pronta por cliente, sem acessar conta de ninguem.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body class="layout-lateral">
+<a class="skip-link" href="#conteudo">Pular para o conteudo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <div class="assinatura" role="img" aria-label="Lista de clientes com carimbo de pronto e pendente antes da virada do ano">
+      <p class="assinatura-nome" aria-hidden="true">Nota Virada Vigia</p>
+      <ul class="fatos" aria-hidden="true">
+        <li><strong>31/12/2026</strong><span>prazo de configuracao da carteira</span></li>
+        <li><strong>01/01/2027</strong><span>NFS-e do Simples informa IBS e CBS</span></li>
+        <li><strong>72 mil</strong><span>empresas com indicios de destaque ausente ou parcial</span></li>
+      </ul>
+    </div>
+    <div class="topo-texto">
+      <p class="kicker">Automacao - NFS-e do Simples informa IBS e CBS em 01/01/2027</p>
+      <h1>A carteira inteira.<span>Antes da virada, sem virar a noite.</span></h1>
+      <p class="sub">Configuracao pronta ate <strong>31/12/2026</strong> para a NFS-e informar IBS e CBS em <strong>01/01/2027</strong>. Cole a carteira, veja quem esta pronto e copie a mensagem de quem falta.</p>
+      <nav class="nav" aria-label="Navegacao principal">
+        <a href="#conferir">Conferir agora</a>
+        <a href="#salvos">Salvos neste aparelho</a>
+        <a href="#fontes">Fontes e datas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main id="conteudo" class="coluna">
+  <section id="conferir" class="painel" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir" class="titulo-secao">Cole a carteira e classifique</h2>
+    <form id="form-conferencia" novalidate>
+      <ol class="trilha">
+      <li class="passo-form"><label class="campo-texto" for="campo-carteira">
+        <span><span class="passo-num">1</span> Carteira em CSV: nome;regime;nota;configurado (sim ou nao)</span>
+        <textarea id="campo-carteira" data-campo="carteira" rows="6" placeholder="Padaria Sol;simples;nfse;nao"></textarea>
+      </label></li>
+      <li class="passo-form"><label class="campo-texto" for="campo-hoje">
+        <span><span class="passo-num">2</span> Data da conferencia</span>
+        <input id="campo-hoje" data-campo="hoje" type="date" placeholder="">
+      </label></li>
+      </ol>
+      <div class="acoes">
+        <button class="botao-principal" type="submit">Vigiar a carteira</button>
+        <button class="botao-secundario" type="button" id="botao-exemplo">Ver exemplo preenchido</button>
+      </div>
+    </form>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+  <section id="salvos" class="painel" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos" class="titulo-secao">Salvos neste aparelho</h2>
+    <p class="nota">Nada sai do aparelho. Exporte para guardar ou levar para outro navegador.</p>
+    <div id="lista-salvos"></div>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+    <div class="acoes">
+      <button class="botao-secundario" type="button" id="exportar">Exportar JSON</button>
+      <label class="botao-secundario arquivo">Importar JSON<input id="importar" type="file" accept="application/json"></label>
+    </div>
+  </section>
+  <section id="fontes" class="painel" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes" class="titulo-secao">Fontes, datas e limites</h2>
+    <ul class="fontes">
+        <li>NFS-e do Simples passa a informar IBS e CBS em 01/01/2027, com configuracao pronta ate 31/12/2026, conforme guias de 14 a 21/12/2026 com base nos Atos Conjuntos RFB/CGIBS numero 4/2026 e numero 7/2026 (conferido em 2026-12-21).</li>
+        <li>Receita apontou cerca de 72 mil empresas com indicios de ausencia ou preenchimento parcial de CBS e IBS nas notas ate 15/11/2026, no recorte divulgado em dezembro de 2026 (conferido em 2026-12-21).</li>
+    </ul>
+    <p class="nota">Automacao local de triagem: nao acessa conta, nao emite nota e nao substitui a conferencia no sistema emissor de cada cliente. Confira a regra vigente do seu municipio e do regime antes de enviar a mensagem.</p>
+  </section>
+</main>
+<footer class="rodape"><p>Nota Virada Vigia - ferramenta educativa, gratuita e local. Sem cadastro, sem senha, sem coleta.</p></footer>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
