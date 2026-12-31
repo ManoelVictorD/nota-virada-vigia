@@ -2,7 +2,7 @@
   "description": "Automacao local que le a carteira de clientes do Simples, classifica cada um por regime e tipo de nota, aponta o que falta configurar para a NFS-e informar IBS e CBS em 01/01/2027 e gera a mensagem pronta por cliente, sem acessar conta de ninguem.",
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
-    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
