@@ -102,3 +102,15 @@ legend, .campo-texto > span { font-weight: 800; font-size: 1.08rem; margin-botto
   a { color: LinkText; }
   :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
 }
+
+/* Overflow w320 2027-01-01: body.layout-lateral .topo-grade tinha
+   especificidade maior que o media query e mantinha 2 colunas com
+   minimo de 16rem em 320px. Coluna unica real e filhos sem minimo. */
+.topo-texto,.assinatura{min-width:0}
+.kicker{overflow-wrap:break-word}
+@media (max-width:760px){
+  body.layout-lateral .topo-grade,body.layout-faixa .topo-grade{grid-template-columns:minmax(0,1fr)}
+}
+
+.coluna>*,.painel,.trilha>*{min-width:0}
+.campo-texto input,.campo-texto textarea{max-width:100%}
